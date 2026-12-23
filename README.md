@@ -6,11 +6,13 @@ Read, validate, edit and export [BRANDX 1.0](https://github.com/vikdon/BrandX/bl
 
 This repository packages the PHP implementation from [BRANDX SDK v1.0.0](https://github.com/vikdon/BrandX-sdk/tree/v1.0.0/php) for Composer. Report issues in the [shared SDK tracker](https://github.com/vikdon/BrandX-sdk/issues).
 
-## Install
+## Install from [Packagist](https://packagist.org/packages/vikdon/brandx)
 
 ```sh
 composer require vikdon/brandx
 ```
+
+Composer loads the `Vikdon\BrandX` namespace through `vendor/autoload.php`. For matching examples in other languages, see [JavaScript on npm](https://www.npmjs.com/package/@vikdon/brandx), [Python on PyPI](https://pypi.org/project/vikdon-brandx/) and the [SDK comparison](https://github.com/vikdon/BrandX-sdk#read-the-same-value-three-ways).
 
 ## Read a kit
 
@@ -67,6 +69,19 @@ For example, `$kit->token('tokens/brandx.tokens.json#brand.orange')['value']->he
 Catch `InvalidArgumentException` for failed validation and unsupported edits, `OutOfBoundsException` for missing lookups, and `RuntimeException` for local loading errors. Unsupported required modules stop import. A kit with an unknown optional module can be re-exported unchanged. Edits are blocked to protect opaque references.
 
 The reader checks ZIP bounds, OPC metadata, JSON, tokens, asset signatures, supported module schemas and cross-references. It performs no extraction, media playback, remote fetching or rights verification. Choose file paths inside your application and set a request limit appropriate to your PHP memory allocation. Large kits require memory for both input and decoded data.
+
+## Campaign rules
+
+Download [Avenor Motors](https://github.com/vikdon/BrandX-kits/blob/main/examples/avenor.brandx) as `avenor.brandx` next to the script. Using the same imports and autoloader as above, read its five Brand Compliance rules.
+
+```php
+$campaign = Kit::load(__DIR__ . '/avenor.brandx');
+foreach ($campaign->rules('brand-compliance') as $rule) {
+    echo $rule->id, ' ', $rule->statement, PHP_EOL;
+}
+```
+
+Explore the [kit collection](https://github.com/vikdon/BrandX-kits) or [open Avenor in the editor](https://brandx.vikdon.com/editor/?sample=avenor).
 
 ## Development
 
