@@ -1,0 +1,34 @@
+name: Test PHP SDK
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.4']
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: dom, json, zlib
+          coverage: none
+          tools: composer:v2
+      - name: Validate the package and test the standalone loader
+        run: |
+          composer validate --strict
+          php tests/run.php
+      - name: Test Composer autoloading
+        run: |
+          composer install --no-interaction --no-progress
+          composer dump-autoload --optimize --strict-psr
+          composer test
