@@ -1,10 +1,10 @@
 # BRANDX for PHP
 
-**vikdon/brandx 1.0.0** · PHP 8.2+ (64-bit) · 23 December 2026 · Viktor Donner
+**vikdon/brandx 1.0.1** · PHP 8.2+ (64-bit) · 24 December 2026 · Viktor Donner
 
 Read, validate, edit and export [BRANDX 1.0](https://github.com/vikdon/BrandX/blob/v1.0.0/spec/core.md) brand kits locally. The library includes three schemas and all 25 extension profiles. It requires DOM, JSON and zlib and has no third-party PHP runtime dependencies.
 
-This repository packages the PHP implementation from [BRANDX SDK v1.0.0](https://github.com/vikdon/BrandX-sdk/tree/v1.0.0/php) for Composer. Report issues in the [shared SDK tracker](https://github.com/vikdon/BrandX-sdk/issues).
+This repository packages the PHP implementation from [BRANDX SDK v1.0.1](https://github.com/vikdon/BrandX-sdk/tree/v1.0.1/php) for Composer. Report issues in the [shared SDK tracker](https://github.com/vikdon/BrandX-sdk/issues).
 
 ## Install from [Packagist](https://packagist.org/packages/vikdon/brandx)
 
